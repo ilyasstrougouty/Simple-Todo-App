@@ -1,0 +1,144 @@
+/* --- Global Styles --- */
+body {
+  background-color: #111827; /* Dark blue-gray background */
+  color: #f9fafb;           /* Soft white text for high contrast */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to the top */
+  padding-top: 50px;       /* Add some space from the top */
+  min-height: 100vh;
+}
+
+/* --- Main App Container --- */
+section {
+  border: 1px solid #374151; /* A more subtle border */
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px; /* Give it a max-width */
+  background-color: #1F2937; /* A slightly lighter dark background for the card */
+  /* The blue glow effect */
+  box-shadow: 0 0 25px rgba(173, 216, 230, 0.15);
+}
+
+/* --- Title --- */
+h1 {
+  font-weight: 800;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  text-align: center;
+  font-size: 3rem; /* A bit larger */
+  color: #ffffff;
+  /* The "glowish white" text shadow */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 4px rgba(173, 216, 230, 0.7);
+  margin-bottom: 2rem;
+}
+
+/* --- Container for the Input and Add Button --- */
+div:has(> input) {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- Input Field --- */
+input {
+  flex-grow: 1; /* Make input take available space */
+  height: 40px;
+  padding: 0 15px; /* Add horizontal padding */
+  border: 1px solid #4B5563;
+  border-radius: 8px;
+  background-color: #111827;
+  color: #f9fafb;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ADD8E6; /* Light blue focus border */
+  box-shadow: 0 0 10px rgba(173, 216, 230, 0.5); /* Light blue focus glow */
+}
+
+/* --- Add Task Button --- */
+div:has(> input) button { /* Target only the main "Add" button */
+  height: 40px;
+  width: 100px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ADD8E6;
+  color: #111827; /* Dark text for contrast */
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+div:has(> input) button:hover {
+  background-color: #c1e5f2;
+}
+
+/* --- To-Do List --- */
+ul {
+  list-style: none; /* We remove all list styling from the ul */
+  padding: 0;
+  margin: 0; /* Remove default margin */
+}
+
+/* --- To-Do Item Container (Your .container class) --- */
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-top: 12px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.container:hover {
+  border-color: #7dd3fc; /* Light blue on hover */
+}
+
+/* --- To-Do Item Text (the li) --- */
+li {
+  font-size: 1.125rem; /* 18px */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  cursor: pointer;
+}
+
+/* --- Delete Button (inside the ul, as per your old selector) --- */
+.container button {
+  border: none;
+  background-color: transparent; /* No background */
+  padding: 5px;
+  margin-left: 10px; /* Add space between text and button */
+  cursor: pointer;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.container button:hover {
+  background-color: rgba(255, 99, 71, 0.2); /* A soft red background on hover */
+}
+
+.container button img {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- To-Do Item States --- */
+.completed {
+  text-decoration: line-through;
+  color: #6B7280; /* Muted gray for completed items */
+}
+
+.uncompleted {
+  text-decoration: none;
+  color: #f9fafb; /* The default glowing white */
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
